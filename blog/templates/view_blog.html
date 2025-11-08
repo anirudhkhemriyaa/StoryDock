@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+<a href="{% url 'tweet_list' %}" class="btn btn-outline-secondary btn-sm px-3 py-1">
+  ← Back
+</a>
+<div class="container text-center my-5">
+  <h2 class="text-white fw-bold">Read the article here</h2>
+</div>
+
+
+<div class="container mt-5 d-flex justify-content-center">
+  
+  <div class="card shadow-lg p-4" style="max-width: 1200px; width: 100%; border: none;">
+    
+    <div class="text-center">
+      <img src="{{ tweet.photo.url }}" alt="Blog image" 
+           class="rounded-circle mb-3" 
+           style="width: 150px; height: 150px; object-fit: cover; border: 3px solid #ddd;">
+    </div>
+    
+    <div class="text-center mb-3">
+      <h5 class="text-muted mb-0">@{{ tweet.user.username }}</h5>
+      <p class="lead mb-0" style="font-size: 1.1rem;">{{ tweet.Heading }}</p>
+    </div>
+
+    <hr>
+
+    <div class="p-3 border rounded shadow-sm bg-dark">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h6 class="text-secondary fw-bold mb-0">Blog Content:</h6>
+    <div>
+      <span class="text-muted me-2">{{ tweet.Number_of_likes }} Likes</span>
+      <a href="{% url 'like' tweet.id %}" class="btn btn-outline-secondary btn-sm px-3 py-1">
+  {% if user in tweet.like.all %}
+    <i class="bi bi-heart-fill text-danger"></i>
+  {% else %}
+    <i class="bi bi-heart"></i>
+  {% endif %}
+</a>
+
+    </div>
+  </div>
+
+  <p class="lead mb-0" style="font-size: 1.1rem;">{{ tweet.text }}</p>
+</div>
+
+
+  </div>
+</div>
+{% endblock %}

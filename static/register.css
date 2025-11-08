@@ -1,0 +1,44 @@
+/* Center the form nicely */
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;        /* vertically centered */
+  background-color: #232324;
+}
+
+/* Card styling */
+.register-card {
+  width: 100%;
+  max-width: 550px;        /* controls form width */
+  background: #1c1818;
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+/* Input fields */
+.register-card input,
+.register-card select,
+.register-card textarea {
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  padding: 10px;
+  width: 100%;
+}
+
+/* Button styling */
+.register-card .btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.register-card .btn:hover {
+  background-color: #0b5ed7;
+}
+
+/* Text styling */
+.register-card p {
+  font-size: 0.95rem;
+}

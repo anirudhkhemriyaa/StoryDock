@@ -1,0 +1,151 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container-fluid px-4">
+
+    <a class="navbar-brand fw-bold text-primary" href="#">StoryDock.Com</a>
+
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+
+      <ul class="navbar-nav mx-auto">
+        {% if not request.user %}
+        <li class="nav-item">
+          <a class="nav-link fw-semibold" href="register">Register</a>
+        </li>
+        {% endif %}
+         <li class="nav-item">
+          <a class="nav-link fw-semibold" href="{% url 'tweet_list' %}">All blogs</a>
+        </li>
+        <li class="nav-item">
+          {% if user.is_authenticated %}
+          <a class="nav-link fw-semibold" href="{% url 'My_blogs' request.user.id %}">My Blogs</a>
+          {% else %}
+          <a href="{% url 'login' %}"></a>
+          {% endif %}
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle fw-semibold" href="#" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Choose the field
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="?field=All">All</a></li>
+            <li><a class="dropdown-item" href="?field=Finance">Finance</a></li>
+            <li><a class="dropdown-item" href="?field=Technology">Technology</a></li>
+            <li><a class="dropdown-item" href="?field=Sports">Sports</a></li>
+            <li><a class="dropdown-item" href="?field=Politics">Politics</a></li>
+          </ul>
+        </li>
+      </ul>
+
+
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          {% if request.user.is_authenticated %}
+          <a class="nav-link fw-semibold" href="{% url 'My_blogs' request.user.id %}">
+              <i class="bi bi-person-circle"></i> {{ request.user.username }}
+          </a>
+        {% else %}
+          <a class="nav-link fw-semibold" href="{% url 'login' %}">
+              <i class="bi bi-person-circle"></i> Login
+          </a>
+        {% endif %}
+
+        </li>
+        {% if request.user %}
+        <li class="nav-item">
+          <a class="nav-link text-danger fw-semibold" href="logout">Logout</a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<div class="row align-items-center my-4 mx-2">
+  <div class="col-12 d-flex justify-content-center">
+    <div class="position-relative text-center w-100" style="max-width: 900px;">
+      <h2 class="fw-bold mb-0 text-light"> Latest Tweets</h2>
+      <a href="{% url 'tweet_create' %}" class="btn btn-warning position-absolute top-0 end-0">
+        + Create
+      </a>
+    </div>
+  </div>
+</div>
+
+
+{% if tweets %}
+<div class="container my-5">
+  <div class="row g-4">
+    {% for tweet in tweets %}
+    <div class="col-md-4 col-sm-6">
+      <div class="card tweet-card  shadow-lg border-0 rounded-4 overflow-hidden transition">
+
+        {% if tweet.photo %}
+        <img src="{{ tweet.photo.url }}" class="card-img-top" alt="Tweet image"
+          style="object-fit: cover; height: 200px;">
+        {% else %}
+        <img src="https://via.placeholder.com/300x200?text=No+Image" class="card-img-top" alt="No image">
+        {% endif %}
+
+        <div class="card-body d-flex flex-column bg-dark">
+          <h5 class="card-title text-primary fw-semibold mb-2">@{{ tweet.user }}</h5>
+          <p class="card-text text-secondary flex-grow-1">{{ tweet.Heading }}</p>
+
+          {% if request.user == tweet.user %}
+          <div class="d-flex justify-content-between mt-3">
+            <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-outline-primary flex-fill me-2"> Edit</a>
+            <a href="{% url 'tweet_delete' tweet.id %}" class="btn btn-outline-danger flex-fill"> Delete</a>
+          </div>
+          {% endif %}
+           <a href="{% url 'view_blog' tweet.id %}" class="btn btn-sm btn-dark px-3">View</a>
+
+        </div>
+
+        <div class="card-footer bg-dark text-white text-end small rounded-bottom-4">
+          {{ tweet.created_at|date:"M d, Y" }}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% else %}
+<div class="container text-center my-5">
+  <p class="text-muted fs-5">No tweets available yet.</p>
+</div>
+{% endif %}
+
+
+<style>
+  .tweet-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .tweet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .navbar-brand {
+    font-size: 1.5rem;
+  }
+
+  .btn-warning {
+    font-weight: 600;
+  }
+</style>
+
+{% endblock %}

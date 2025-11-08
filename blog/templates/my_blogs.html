@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <a href="{% url 'tweet_create' %}" class="btn btn-warning position-absolute top-0 end-0">
+        + Create
+      </a>
+
+    <a href="{% url 'tweet_list' %}" class="btn btn-outline-secondary mb-3">
+  <i class="bi bi-arrow-left"></i> Back
+</a>
+
+
+  <div class="card shadow-sm mb-4 border-0">
+    <div class="card-body text-center">
+      <h3 class="fw-bold text-light mb-0">{{ profile.username }}</h3>
+      <p class="text-muted">@{{ profile.username|lower }}</p>
+    </div>
+  </div>
+
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <h4 class="fw-semibold mb-4 text-center">Blogs by {{ profile.username }}</h4>
+
+      {% if blogs %}
+        <div class="row">
+          {% for blog in blogs %}
+            <div class="col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <h5 class="card-title text-primary">{{ blog.title }}</h5>
+                   <img src="{{ blog.photo.url }}" class="card-img-top rounded-top-4" alt="Tweet image" style="object-fit: cover; height: 200px;">
+                  <p class="card-text text-muted small mb-2">
+                    {{ blog.created_at|date:"F j, Y" }}
+                  </p>
+                  <p class="card-text">{{ blog.text|truncatewords:50 }}</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                  <a href="{% url 'view_blog' blog.id  %}" class="btn btn-outline-primary btn-sm w-100">
+                    Read More
+                  </a>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-center text-muted">No blogs created yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

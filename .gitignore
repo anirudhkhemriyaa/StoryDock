@@ -1,0 +1,36 @@
+# --- Virtual Environment ---
+venv/
+env/
+.venv/
+
+# --- Python Cache ---
+__pycache__/
+*.py[cod]
+*.pyc
+
+# --- Database ---
+# Do NOT ignore migrations (keep them)
+# Ignore local SQLite if present:
+db.sqlite3
+
+# --- Environment Variables ---
+.env
+*.env
+
+# --- Uploaded Media (optional to ignore) ---
+media/
+
+# --- Static files (generated output) ---
+staticfiles/
+static_root/
+
+# --- IDE / Editor Files ---
+.vscode/
+.idea/
+
+# --- OS Files ---
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
