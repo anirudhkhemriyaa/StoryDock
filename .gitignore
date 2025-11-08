@@ -9,18 +9,17 @@ __pycache__/
 *.pyc
 
 # --- Database ---
-# Do NOT ignore migrations (keep them)
 # Ignore local SQLite if present:
-db.sqlite3
+db.postgres
 
 # --- Environment Variables ---
 .env
 *.env
 
-# --- Uploaded Media (optional to ignore) ---
+# --- Uploaded Media  ---
 media/
 
-# --- Static files (generated output) ---
+# --- Static files  ---
 staticfiles/
 static_root/
 
